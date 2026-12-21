@@ -7,7 +7,7 @@ Check open pull requests for work in progress. Dependency numbers refer to TMP I
 | Task | Change | Depends on | Owner | Status |
 | --- | --- | --- | --- | --- |
 | TMP-001 | Initialize repository and TypeScript workspace | — | @rakhargo | Done |
-| TMP-002 | Bootstrap local Quickstart and minimal fixture setup | — | @Fatihmaull | Backlog |
+| TMP-002 | Bootstrap local Quickstart and minimal fixture setup · [evidence](../fixtures/evidence/TMP-002.md) | — | @Fatihmaull | [Review](https://github.com/rakhargo/tempa/pull/3) |
 | TMP-003 | Prove preserved-envelope and controlled A/B flow | 001, 002 | @rakhargo | Backlog |
 | TMP-004 | Prove evidence availability and XDR decoding | 003 | @Fatihmaull | Backlog |
 | TMP-005 | Validate resource-sensitive or TTL case | 003 | @Fatihmaull | Backlog |

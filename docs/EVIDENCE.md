@@ -1,6 +1,6 @@
 # Evidence index
 
-Network experiments, scenario reports and release checks are pending.
+Local fixture checks are recorded below. Scenario reports and release checks are pending.
 
 ## TMP-001 · Workspace checks
 
@@ -15,6 +15,12 @@ The tests check configured network passphrases against SDK constants. They do no
 AC-01 still requires a working scenario and local simulation.
 
 The [PR #1 baseline CI](https://github.com/rakhargo/tempa/actions/runs/50782396276) passed. PR #1 merged into `main` as [f9ba416](https://github.com/rakhargo/tempa/commit/f9ba41669820dfa156b6fe01e707b11d68403ea8).
+
+## TMP-002 · Local Quickstart counter
+
+The [setup and smoke checks](../fixtures/README.md) passed on two fresh protocol 30 ledgers.
+The [run record](../fixtures/evidence/TMP-002.md) includes versions, commands, public actor and
+contract IDs, confirmed transaction hashes and state readbacks. AC-01 and AC-09 remain open.
 
 ## Recording a result
 
