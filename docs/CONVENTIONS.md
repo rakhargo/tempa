@@ -6,7 +6,7 @@
 4. Open a draft pull request early. Identify the owner, dependencies and affected interfaces. Request a reviewer when useful.
 5. Include the exact test commands, results and remaining limitations. Follow the [evidence guide](EVIDENCE.md).
 6. Check CI on the latest revision and resolve any review comments. An approving review is optional.
-7. Squash merge through a pull request. Verify the result on `main`. Check for dependent branches before deletion.
+7. Merge through a pull request. Retarget any dependent pull requests before merging because GitHub deletes the source branch automatically. Verify the result on `main`.
 
 Use GitHub issues for defects and blockers. Include reproduction steps and the affected task.
 Coordinate shared type changes with the developer who consumes them. Assign one editor per interface.
