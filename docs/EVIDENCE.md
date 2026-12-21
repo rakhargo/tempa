@@ -33,6 +33,13 @@ The [sanitized capture](../fixtures/evidence/TMP-003.json) contains real simulat
 The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/50830603149) passed all 13 unit tests.
 [PR #5](https://github.com/rakhargo/tempa/pull/5) merged into `main` as [480e35f](https://github.com/rakhargo/tempa/commit/480e35f1c640a04c5f9381d187979c53ae22a8be).
 
+## TMP-006 · Initial schema and CLI
+
+The [CLI verification](../fixtures/evidence/TMP-006.md) used the real FX-01 fixture on local Quickstart.
+The baseline predicted 11 while the counter stayed at 10 and both account sequences stayed unchanged.
+The [JSON baseline](../fixtures/evidence/TMP-006.json) is the observed report.
+The four TMP-003 experiments passed again through the shared preparation function. All 45 unit tests passed.
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.

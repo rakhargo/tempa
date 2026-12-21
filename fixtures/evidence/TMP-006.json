@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scenarioSchemaVersion": 1,
+  "scenarioId": "fx-01-counter",
+  "status": "baseline_ready",
+  "runtime": {
+    "network": "local",
+    "rpcVersion": "30.0.1",
+    "coreVersion": "v30.0.0",
+    "protocolVersion": 30
+  },
+  "original": {
+    "source": "GAYXSUWKCXEQMFBGQ5AJRI4N7RNMXIEC4SRORY7TUVW73GCFH63OE2JS",
+    "contractId": "CBHT2EDAUNWA47R3NR2CWQFOJ2YA4GBG2BMIAJP7VVLGE4B7SAQWKWGI",
+    "hash": "9e136028bd36a4ac117ae26caaa5da8cac986016a01ddf234d009404322b77c2",
+    "envelopeSha256": "cedbb3eaf7678d3422444dd0ebc065d2a5f39488b8cc93a7dd80dff497ac85ba"
+  },
+  "baseline": {
+    "latestLedger": 2829,
+    "transactionData": "AAAAAAAAAAIAAAAGAAAAAU89EGCjbA5+O2x0K0CuTrAOGCbQWIAl/61WYnA/kCFlAAAAFAAAAAEAAAAHtiUYMigbkeMVKnFdF2jeZC7D3JO3HRWVwCea/kDWTIcAAAABAAAABgAAAAFPPRBgo2wOfjtsdCtArk6wDhgm0FiAJf+tVmJwP5AhZQAAAA8AAAAHY291bnRlcgAAAAABAAXnsgAAAAAAAABQAAAAAAAAHwE=",
+    "minResourceFee": "7937",
+    "results": [
+      {
+        "xdr": "AAAAAwAAAAs=",
+        "authCount": 0
+      }
+    ],
+    "events": [
+      "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgTz0QYKNsDn47bHQrQK5OsA4YJtBYgCX/rVZicD+QIWUAAAAPAAAACWluY3JlbWVudAAAAAAAAAE=",
+      "AAAAAQAAAAAAAAABTz0QYKNsDn47bHQrQK5OsA4YJtBYgCX/rVZicD+QIWUAAAABAAAAAAAAAAEAAAAPAAAACWluY3JlbWVudAAAAAAAAAMAAAAL",
+      "AAAAAQAAAAAAAAABTz0QYKNsDn47bHQrQK5OsA4YJtBYgCX/rVZicD+QIWUAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAJaW5jcmVtZW50AAAAAAAAAwAAAAs="
+    ],
+    "stateChanges": [
+      {
+        "type": "updated",
+        "key": "AAAABgAAAAFPPRBgo2wOfjtsdCtArk6wDhgm0FiAJf+tVmJwP5AhZQAAAA8AAAAHY291bnRlcgAAAAAB",
+        "before": "AAAKlQAAAAYAAAAAAAAAAU89EGCjbA5+O2x0K0CuTrAOGCbQWIAl/61WYnA/kCFlAAAADwAAAAdjb3VudGVyAAAAAAEAAAADAAAACgAAAAA=",
+        "after": "AAAKlQAAAAYAAAAAAAAAAU89EGCjbA5+O2x0K0CuTrAOGCbQWIAl/61WYnA/kCFlAAAADwAAAAdjb3VudGVyAAAAAAEAAAADAAAACwAAAAA="
+      }
+    ]
+  },
+  "predictedReturn": {
+    "status": "observed",
+    "value": {
+      "type": "u32",
+      "value": "11"
+    }
+  },
+  "execution": {
+    "status": "not_applicable",
+    "reason": "Baseline preparation only"
+  },
+  "assertionStatus": "NOT_EVALUATED"
+}

@@ -3,7 +3,6 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
-  BASE_FEE,
   Contract,
   Keypair,
   Networks,
@@ -17,6 +16,7 @@ import {
   freezeSignedEnvelope,
   submitAfterInterleaver,
 } from "../../packages/core/dist/stellar/frozen-envelope.js";
+import { prepareInvocation } from "../../packages/core/dist/stellar/prepare-invocation.js";
 
 const endpoint = "http://127.0.0.1:8000/rpc";
 const network = Networks.STANDALONE;
@@ -73,25 +73,17 @@ async function counter() {
 }
 
 async function prepare(label, signer, method, args = []) {
-  const account = await server.getAccount(signer.publicKey());
-  const raw = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: network })
-    .addOperation(contract.call(method, ...args))
-    .setTimeout(120)
-    .build();
-  const simulation = await call(label, "simulateTransaction", { transaction: raw.toXDR() }, {
-    candidateHash: Buffer.from(raw.hash()).toString("hex"),
+  return prepareInvocation({
+    source: signer.publicKey(),
+    contractId: contract.contractId(),
+    method,
+    args,
+  }, {
+    getAccount: (source) => server.getAccount(source),
+    simulate: (raw) => call(label, "simulateTransaction", { transaction: raw.toXDR() }, {
+      candidateHash: Buffer.from(raw.hash()).toString("hex"),
+    }),
   });
-  assert(!simulation.error && !simulation.restorePreamble && simulation.transactionData, "Simulation did not prepare a usable transaction");
-  assert.equal(simulation.results?.length, 1);
-  assert(!simulation.results[0].auth?.length, "Unexpected authorization requirements in the fixture");
-  const assembled = rpc.assembleTransaction(raw, simulation).build();
-  // This fixture has no address authorization signatures. Remove the auth
-  // field from shared captures and preserve whether RPC supplied that field.
-  const { results, ...baseline } = simulation;
-  baseline.results = results.map(({ auth, ...result }) => ({
-    ...result, authCount: auth === undefined ? null : auth.length,
-  }));
-  return { assembled, baseline };
 }
 
 async function signed(label, signer, method, args = []) {
@@ -145,7 +137,7 @@ function returnValue(included) {
 }
 
 async function reset() {
-  const { frozen } = await signed("setup", actorB, "set", [nativeToScVal(10, { type: "u32" })]);
+  const { frozen } = await signed("setup", actorB, "set", [{ type: "u32", value: "10" }]);
   accepted(await send("setup", frozen));
   assert.equal((await waitIncluded("setup", frozen)).status, "SUCCESS");
   assert.equal((await counter()).value, 10);
@@ -163,7 +155,7 @@ async function attempt(mode) {
   let unconfirmedB;
   const confirmB = async () => {
     if (mode === "control") return;
-    const { assembled, baseline } = await prepare("B", actorB, "set", [nativeToScVal(20, { type: "u32" })]);
+    const { assembled, baseline } = await prepare("B", actorB, "set", [{ type: "u32", value: "20" }]);
     record.interleaverSimulation = baseline;
     if (mode === "rejected") {
       // Send an unsigned B deliberately. The test must observe an RPC rejection.

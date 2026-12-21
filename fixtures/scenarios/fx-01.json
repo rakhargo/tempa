@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-01-counter",
+  "network": "local",
+  "original": {
+    "actor": "actorA",
+    "contract": "fixture:counter",
+    "method": "increment",
+    "args": []
+  },
+  "interleaver": {
+    "actor": "actorB",
+    "contract": "fixture:counter",
+    "method": "set",
+    "args": [{ "type": "u32", "value": "20" }]
+  },
+  "assertions": [
+    { "id": "original-success", "type": "expectedOutcome", "value": "SUCCESS" },
+    { "id": "minimum-return", "type": "minReturn", "value": { "type": "u32", "value": "11" } }
+  ]
+}

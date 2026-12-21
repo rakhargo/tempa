@@ -1,0 +1,17 @@
+{
+  "name": "@tempa/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tempa": "./bin/tempa.mjs"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@tempa/core": "0.0.0",
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}

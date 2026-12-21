@@ -39,8 +39,25 @@ npm run check
 ```
 
 The check runs `npm run typecheck`, `npm run build` and `npm test` in order.
-The tests use local SDK constants. They require no account, keys or RPC service.
-The core package builds into `packages/core/dist`. The CLI and Workbench have no installation commands yet.
+The unit tests use local SDK constants and synthetic transports. They require no account, keys or RPC service.
+The core and CLI packages build into their respective `dist` directories.
+
+## Local CLI preview
+
+Set up the [Quickstart counter fixture](fixtures/README.md) and select the documented Stellar CLI and Rust versions.
+From the repository root, run:
+
+```sh
+npm run build
+npm exec -- tempa validate fixtures/scenarios/fx-01.json --config fixtures/scenarios/quickstart.runtime.json
+npm exec -- tempa simulate fixtures/scenarios/fx-01.json --config fixtures/scenarios/quickstart.runtime.json --json
+```
+
+The CLI resolves the local fixture aliases, validates the scenario and prepares the original baseline using the shared core.
+It reports the predicted return, simulation fields and prepared transaction identity.
+It neither submits transactions nor evaluates assertions at this stage. Its signed envelope stays in memory until the process exits.
+Add `--out <file>` to save the baseline JSON.
+The [draft schema and verification results](fixtures/evidence/TMP-006.md) describe the supported inputs.
 
 ## Project documentation
 
