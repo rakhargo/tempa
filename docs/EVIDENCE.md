@@ -14,6 +14,8 @@ The local checks used Node.js 24.13.0, npm 11.6.2, TypeScript 7.1.2, Vitest 5.1.
 The tests check configured network passphrases against SDK constants. They do not contact a network or verify RPC identity.
 AC-01 still requires a working scenario and local simulation.
 
+The [PR #1 baseline CI](https://github.com/rakhargo/tempa/actions/runs/50782396276) passed. PR #1 merged into `main` as [f9ba416](https://github.com/rakhargo/tempa/commit/f9ba41669820dfa156b6fe01e707b11d68403ea8).
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.
