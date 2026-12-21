@@ -1,0 +1,35 @@
+# Generated files
+node_modules/
+dist/
+coverage/
+target/
+.vite/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+.secrets/
+.stellar/
+*.local.*
+/artifacts/
+
+# Local notes and source archives
+/private/
+private-reference/
+/kickoff/
+*handoff*/
+*[Hh][Aa][Nn][Dd][Oo][Ff][Ff]*.md
+*[Kk][Ii][Cc][Kk][Oo][Ff][Ff]*.md
+*.zip
+*.docx
+*.pptx
+*.odp

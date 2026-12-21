@@ -1,0 +1,16 @@
+*                              @rakhargo @Fatihmaull
+
+/packages/core/src/scenario/   @rakhargo
+/packages/core/src/runner/     @rakhargo
+/packages/core/src/assertions/ @rakhargo
+/packages/core/src/report/     @rakhargo
+/apps/cli/                     @rakhargo
+/apps/workbench/server/        @rakhargo
+/fixtures/scenarios/           @rakhargo
+
+/packages/core/src/evidence/   @Fatihmaull
+/packages/core/src/drift/      @Fatihmaull
+/apps/workbench/web/           @Fatihmaull
+/fixtures/contracts/           @Fatihmaull
+/fixtures/scripts/             @Fatihmaull
+/fixtures/evidence/            @Fatihmaull
