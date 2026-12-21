@@ -1,6 +1,6 @@
 # Project status
 
-Tempa is in early development. TMP-001 covers the repository, TypeScript workspace and baseline checks.
+TMP-001 adds a TypeScript core workspace and baseline checks. See the [setup instructions](../README.md).
 There is no published package or verified network workflow yet.
 
 - Check the [task register](TASKS.md) for owners and dependencies.

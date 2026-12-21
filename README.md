@@ -28,6 +28,20 @@ This example illustrates the intended behavior. See the [evidence index](docs/EV
 The CLI and the local Workbench will use the same TypeScript engine.
 The target environments are local Stellar Quickstart and Stellar Testnet.
 
+## Development setup
+
+Use Node.js 24.13.0 and npm 11.6.2. If you use nvm, run `nvm install` in the repository root.
+Check the versions with `node --version` and `npm --version`. To select the pinned npm version under nvm, run `npm install --global npm@11.6.2`.
+
+```sh
+npm ci
+npm run check
+```
+
+The check runs `npm run typecheck`, `npm run build` and `npm test` in order.
+The tests use local SDK constants. They require no account, keys or RPC service.
+The core package builds into `packages/core/dist`. The CLI and Workbench have no installation commands yet.
+
 ## Project documentation
 
 - [Scope](docs/SCOPE.md) and [acceptance criteria](docs/PRD.md)

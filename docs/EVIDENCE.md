@@ -2,6 +2,20 @@
 
 Network experiments, scenario reports and release checks are pending.
 
+## TMP-001 · Workspace checks
+
+The local checks used Node.js 24.13.0, npm 11.6.2, TypeScript 7.1.2, Vitest 5.1.2 and Stellar SDK 17.5.0.
+
+| Command | Local result |
+| --- | --- |
+| `npm ci --offline --no-audit --no-fund` | Installed from the lockfile with a populated npm cache |
+| `npm run check` | Type check and build passed. All seven unit tests passed. |
+
+The tests check configured network passphrases against SDK constants. They do not contact a network or verify RPC identity.
+AC-01 still requires a working scenario and local simulation.
+
+## Recording a result
+
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.
 For network tests, include the network, fixture and protocol versions, ledger markers and public transaction references where available.
 Keep synthetic examples separate from observed results.
