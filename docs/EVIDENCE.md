@@ -25,6 +25,13 @@ contract IDs, confirmed transaction hashes and state readbacks. AC-01 and AC-09 
 [Baseline CI](https://github.com/rakhargo/tempa/actions/runs/50822299823) passed on PR #3.
 The [fixture changes](https://github.com/rakhargo/tempa/pull/3) merged as [1a1318f](https://github.com/rakhargo/tempa/commit/1a1318ff78c095a7deae0c2a744629bf7b755f78).
 
+## TMP-003 · Preserved envelope
+
+The [local experiment](../fixtures/evidence/TMP-003.md) passed a no-interleaver control, a controlled state change and two negative controls.
+The original signed-byte and transaction hashes matched on both included originals.
+The [sanitized capture](../fixtures/evidence/TMP-003.json) contains real simulation and execution fields for TMP-004.
+The baseline suite passed all 13 unit tests.
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.
