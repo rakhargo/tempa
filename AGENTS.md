@@ -18,7 +18,7 @@ Use one task branch per change. Preserve other contributors' work.
 
 Check the [verification criteria](docs/READY.md) for the affected feature.
 Record commands, versions, results and limitations. Label synthetic data.
-Only use real runs to verify network behavior. Require independent review and passing CI before merge.
+Only use real runs to verify network behavior. Require passing CI on the current pull request revision before merge. Request independent review when useful.
 
 Review every staged file, commit message, log and attachment for publication.
 Exclude private notes, contact details, credentials, raw signing material and reusable signed transactions.

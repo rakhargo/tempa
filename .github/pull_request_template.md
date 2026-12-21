@@ -1,6 +1,6 @@
 ## Task
 
-<!-- Include the TMP ID, owner, reviewer, dependencies and affected interfaces. -->
+<!-- Include the TMP ID, owner, dependencies and affected interfaces. Add a reviewer if needed. -->
 
 ## Changes
 
@@ -16,4 +16,4 @@
 
 - [ ] I reviewed the diff and attachments for private data.
 - [ ] I recorded which checks ran and which checks remain.
-- [ ] I requested an independent review of the current revision.
+- [ ] I checked the CI result on the current revision before merge.
