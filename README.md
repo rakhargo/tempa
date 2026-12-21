@@ -48,6 +48,7 @@ The core package builds into `packages/core/dist`. The CLI and Workbench have no
 - [Technical design](docs/DESIGN.md) and [experiments](docs/RESEARCH.md)
 - [Roadmap](docs/ROADMAP.md), [tasks](docs/TASKS.md) and [status](docs/STATUS.md)
 - [Contribution guide](docs/CONVENTIONS.md) and [verification checklist](docs/READY.md)
+- [Fatih's contributor brief](docs/CONTRIBUTOR-FATIH.md)
 
 ## License
 
