@@ -30,7 +30,8 @@ The [fixture changes](https://github.com/rakhargo/tempa/pull/3) merged as [1a131
 The [local experiment](../fixtures/evidence/TMP-003.md) passed a no-interleaver control, a controlled state change and two negative controls.
 The original signed-byte and transaction hashes matched on both included originals.
 The [sanitized capture](../fixtures/evidence/TMP-003.json) contains real simulation and execution fields for TMP-004.
-The baseline suite passed all 13 unit tests.
+The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/50830603149) passed all 13 unit tests.
+[PR #5](https://github.com/rakhargo/tempa/pull/5) merged into `main` as [480e35f](https://github.com/rakhargo/tempa/commit/480e35f1c640a04c5f9381d187979c53ae22a8be).
 
 ## Recording a result
 
