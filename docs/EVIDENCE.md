@@ -18,9 +18,12 @@ The [PR #1 baseline CI](https://github.com/rakhargo/tempa/actions/runs/507823962
 
 ## TMP-002 · Local Quickstart counter
 
-The [setup and smoke checks](../fixtures/README.md) passed on two fresh protocol 30 ledgers.
+The [setup and smoke checks](../fixtures/README.md) passed on two fresh protocol 30 ledgers and an independent Fedora Linux run.
 The [run record](../fixtures/evidence/TMP-002.md) includes versions, commands, public actor and
 contract IDs, confirmed transaction hashes and state readbacks. AC-01 and AC-09 remain open.
+
+[Baseline CI](https://github.com/rakhargo/tempa/actions/runs/50822299823) passed on PR #3.
+The [fixture changes](https://github.com/rakhargo/tempa/pull/3) merged as [1a1318f](https://github.com/rakhargo/tempa/commit/1a1318ff78c095a7deae0c2a744629bf7b755f78).
 
 ## Recording a result
 
