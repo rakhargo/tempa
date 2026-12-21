@@ -1,0 +1,22 @@
+{
+  "name": "tempa",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": "24.13.0",
+    "npm": "11.6.2"
+  },
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
