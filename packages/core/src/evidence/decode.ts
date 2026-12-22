@@ -7,7 +7,7 @@ export type Observation<T> =
   | { status: "not_applicable"; reason: string };
 
 export interface TypedXdr { type: string; xdr: string }
-export interface OperationEvidence { changes: TypedXdr[]; contractEvents: TypedXdr[] }
+export interface OperationEvidence { changes: TypedXdr[]; contractEvents: TypedXdr[]; otherEvents: TypedXdr[] }
 export interface ExecutionEvidence {
   metadataVariant: Observation<string>;
   returnValue: Observation<TypedXdr>;
@@ -47,7 +47,8 @@ export function decodeExecution(status: "SUCCESS" | "FAILED", resultMetaXdr?: st
     metadataVariant: observed(metadata.type), returnValue: result,
     operations: observed(meta.operations.map((op) => ({
       changes: op.changes.map(typed),
-      contractEvents: op.events.map((event) => ({type: event.type.name, xdr: event.toXDR("base64")})),
+      contractEvents: op.events.filter((event) => event.type.name === "contract").map((event) => ({type: event.type.name, xdr: event.toXDR("base64")})),
+      otherEvents: op.events.filter((event) => event.type.name !== "contract").map((event) => ({type: event.type.name, xdr: event.toXDR("base64")})),
     }))),
     diagnostics: observed(meta.diagnosticEvents.map((event) => ({type: event.event.type.name, xdr: event.toXDR("base64")}))),
     transactionEvents: observed(meta.events.map((event) => ({type: event.stage.name, xdr: event.toXDR("base64")}))),
