@@ -33,6 +33,12 @@ The [sanitized capture](../fixtures/evidence/TMP-003.json) contains real simulat
 The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/50830603149) passed all 13 unit tests.
 [PR #5](https://github.com/rakhargo/tempa/pull/5) merged into `main` as [480e35f](https://github.com/rakhargo/tempa/commit/480e35f1c640a04c5f9381d187979c53ae22a8be).
 
+## TMP-004 · Evidence decoding
+
+See the [investigation and local controls](../fixtures/evidence/TMP-004.md) and
+[sanitized capture](../fixtures/evidence/TMP-004.json). The decoder and its
+shared interface are under review.
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.
