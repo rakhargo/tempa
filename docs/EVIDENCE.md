@@ -48,6 +48,8 @@ The baseline predicted 11 while the counter stayed at 10 and both account sequen
 The [JSON baseline](../fixtures/evidence/TMP-006.json) is the observed report.
 The four TMP-003 experiments passed again through the shared preparation function. All 45 unit tests passed.
 With TMP-004 integrated, all 55 unit tests passed locally. The decoder read the captured CLI return, one state change and three diagnostic events.
+The [combined baseline CI](https://github.com/rakhargo/tempa/actions/runs/51261180829) passed.
+[PR #7](https://github.com/rakhargo/tempa/pull/7) merged into `main` as [0082afb](https://github.com/rakhargo/tempa/commit/0082afbd3cbf5d9e2830c25654f60335d8d2a0e7).
 
 ## Recording a result
 

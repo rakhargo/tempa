@@ -5,8 +5,8 @@ TMP-002 is complete. The local Quickstart and counter fixture merged in [PR #3](
 TMP-003 is complete. The local preserved-envelope proof passed on FX-01 and merged in [PR #5](https://github.com/rakhargo/tempa/pull/5).
 See the [capture and reproduction steps](../fixtures/evidence/TMP-003.md).
 TMP-004 is complete. The provisional decoder and included-failure evidence merged in [PR #8](https://github.com/rakhargo/tempa/pull/8).
-TMP-006 is in review. The initial CLI validates and prepares a local FX-01 baseline through the shared core.
-The resource experiment remains pending.
+TMP-006 is complete. The initial CLI and shared preparation merged in [PR #7](https://github.com/rakhargo/tempa/pull/7).
+TMP-005 remains open. The foundation checkpoint TMP-007 awaits its resource or TTL evidence.
 
 - Check the [task register](TASKS.md) for owners and dependencies.
 - Check the [verification criteria](READY.md) before starting work that depends on the runner.
