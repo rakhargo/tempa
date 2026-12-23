@@ -36,8 +36,10 @@ The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/50830603149) pa
 ## TMP-004 · Evidence decoding
 
 See the [investigation and local controls](../fixtures/evidence/TMP-004.md) and
-[sanitized capture](../fixtures/evidence/TMP-004.json). The decoder and its
-shared interface are under review.
+[sanitized capture](../fixtures/evidence/TMP-004.json). [PR #8](https://github.com/rakhargo/tempa/pull/8)
+merged as [1587da5](https://github.com/rakhargo/tempa/commit/1587da5). Baseline CI passed
+on the reviewed revision, and Rakha independently ran all 23 tests on Linux.
+The provisional observation interface was confirmed for use before shared normalization in TMP-010.
 
 ## Recording a result
 
