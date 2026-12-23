@@ -33,12 +33,21 @@ The [sanitized capture](../fixtures/evidence/TMP-003.json) contains real simulat
 The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/50830603149) passed all 13 unit tests.
 [PR #5](https://github.com/rakhargo/tempa/pull/5) merged into `main` as [480e35f](https://github.com/rakhargo/tempa/commit/480e35f1c640a04c5f9381d187979c53ae22a8be).
 
+## TMP-004 · Evidence decoding
+
+See the [investigation and local controls](../fixtures/evidence/TMP-004.md) and
+[sanitized capture](../fixtures/evidence/TMP-004.json). The provisional decoder
+and observation shape were reviewed and accepted.
+The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/51084379290) passed all 23 unit tests.
+[PR #8](https://github.com/rakhargo/tempa/pull/8) merged into `main` as [1587da5](https://github.com/rakhargo/tempa/commit/1587da51e57ca4cd1d249fa252b409ffa570f805).
+
 ## TMP-006 · Initial schema and CLI
 
 The [CLI verification](../fixtures/evidence/TMP-006.md) used the real FX-01 fixture on local Quickstart.
 The baseline predicted 11 while the counter stayed at 10 and both account sequences stayed unchanged.
 The [JSON baseline](../fixtures/evidence/TMP-006.json) is the observed report.
 The four TMP-003 experiments passed again through the shared preparation function. All 45 unit tests passed.
+With TMP-004 integrated, all 55 unit tests passed locally. The decoder read the captured CLI return, one state change and three diagnostic events.
 
 ## Recording a result
 
