@@ -10,7 +10,7 @@ Check open pull requests for work in progress. Dependency numbers refer to TMP I
 | TMP-002 | Bootstrap local Quickstart and minimal fixture setup · [evidence](../fixtures/evidence/TMP-002.md) | — | @Fatihmaull | [Done](https://github.com/rakhargo/tempa/pull/3) |
 | TMP-003 | Prove preserved-envelope and controlled A/B flow · [evidence](../fixtures/evidence/TMP-003.md) | 001, 002 | @rakhargo | [Done](https://github.com/rakhargo/tempa/pull/5) |
 | TMP-004 | Prove evidence availability and XDR decoding · [investigation](../fixtures/evidence/TMP-004.md) | 003 | @Fatihmaull | [Done](https://github.com/rakhargo/tempa/pull/8) |
-| TMP-005 | Validate resource-sensitive or TTL case · [evidence](../fixtures/evidence/TMP-005.md) | 003 | @Fatihmaull | Review |
+| TMP-005 | Validate resource-sensitive or TTL case · [evidence](../fixtures/evidence/TMP-005.md) | 003 | @Fatihmaull | [Review](https://github.com/rakhargo/tempa/pull/11) |
 | TMP-006 | Establish initial core schema and CLI simulation slice · [evidence](../fixtures/evidence/TMP-006.md) | 001, 002 | @rakhargo | [Done](https://github.com/rakhargo/tempa/pull/7) |
 | TMP-007 | Verify the foundation and document unresolved assumptions | 003, 004, 005, 006 | @rakhargo | Backlog |
 | TMP-008 | Finalize validated v1 scenario and runtime contract | 007 | @rakhargo | Backlog |
