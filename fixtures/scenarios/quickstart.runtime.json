@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "network": "local",
+  "rpcUrl": "http://127.0.0.1:8000/rpc",
+  "actors": {
+    "actorA": { "identity": "actor-a" },
+    "actorB": { "identity": "actor-b" }
+  },
+  "contracts": {
+    "fixture:counter": { "alias": "counter" }
+  }
+}
