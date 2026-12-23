@@ -51,6 +51,13 @@ With TMP-004 integrated, all 55 unit tests passed locally. The decoder read the 
 The [combined baseline CI](https://github.com/rakhargo/tempa/actions/runs/51261180829) passed.
 [PR #7](https://github.com/rakhargo/tempa/pull/7) merged into `main` as [0082afb](https://github.com/rakhargo/tempa/commit/0082afbd3cbf5d9e2830c25654f60335d8d2a0e7).
 
+## TMP-005 · Resource-sensitive FX-04 behavior
+
+The [FX-04 experiment](../fixtures/evidence/TMP-005.md) deployed the persistent `resource` contract on local Quickstart protocol 30 and ran six preserved-envelope attempts (`control`, `same_size`, `write_bytes_exceeded`, `instructions_exceeded`, `rejected_b`, `unconfirmed_b`), recorded in [TMP-005.json](../fixtures/evidence/TMP-005.json).
+Control and same-size (`32` bytes) attempts succeeded (`invokeHostFunctionSuccess`), while entry growth by B (`1024` and `4096` bytes) produced included `FAILED` transactions with `invokeHostFunctionResourceLimitExceeded` and `sceBudget` / `scecExceededLimit` diagnostics for `writeBytes` (`1104` vs `112`) and `instructions` (`478563` vs `452936`).
+Because the entry-size evidence was conclusive, no separate TTL-expiry fallback was needed.
+All 60 unit tests passed locally, confirming conservative attribution on real captures, `TMP-004` trapped overflow controls and missing-evidence inputs.
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.

@@ -75,3 +75,24 @@ docker stop tempa-quickstart
 Stopping removes the container and ledger. Repeat the start and initialization steps
 to create a fresh ledger and fund the local identities again. Use the new deployment ID.
 See the [observed results](../docs/EVIDENCE.md#tmp-002--local-quickstart-counter).
+
+## FX-04 resource fixture (`resource`)
+
+The [resource contract](contracts/resource/src/lib.rs) tests entry-size growth against preserved resource declarations on local Quickstart:
+
+```sh
+fixtures/scripts/quickstart.sh deploy-resource
+fixtures/scripts/quickstart.sh reset-resource
+fixtures/scripts/quickstart.sh get-resource
+fixtures/scripts/quickstart.sh smoke-resource
+fixtures/scripts/quickstart.sh reset-resource
+```
+
+| Call | Behavior |
+| --- | --- |
+| `set_size(size: u32) -> u32` | Write a persistent `Bytes` entry (`payload`) of `size` bytes (max `65536`). Use `32` for setup/reset and `1024` or `4096` for B. |
+| `get_size() -> u32` | Read `payload` length. Fails before initialization. |
+| `touch_write() -> u32` | Read `payload`, increment its first byte, write the `Bytes` value back, emit `TouchWrite { len, head }`, and return `len`. |
+| `get_head() -> u32` | Read byte `0` of `payload` as `u32`. |
+
+See the [TMP-005 experiment record](evidence/TMP-005.md) for observed `writeBytes` and `instructions` exhaustion captures.
