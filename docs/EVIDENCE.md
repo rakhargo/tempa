@@ -57,6 +57,8 @@ The [FX-04 experiment](../fixtures/evidence/TMP-005.md) deployed the persistent 
 Control and same-size (`32` bytes) attempts succeeded (`invokeHostFunctionSuccess`), while entry growth by B (`1024` and `4096` bytes) produced included `FAILED` transactions with `invokeHostFunctionResourceLimitExceeded` and `sceBudget` / `scecExceededLimit` diagnostics for `writeBytes` (`1104` vs `112`) and `instructions` (`478563` vs `452936`).
 Because the entry-size evidence was conclusive, no separate TTL-expiry fallback was needed.
 All 60 unit tests passed locally, confirming conservative attribution on real captures, `TMP-004` trapped overflow controls and missing-evidence inputs.
+The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/51388094493) passed on the independently verified revision.
+[PR #11](https://github.com/rakhargo/tempa/pull/11) merged as [352f6fc](https://github.com/rakhargo/tempa/commit/352f6fc119c7f785fd89a26dd698ab1de509eebd).
 
 ## Recording a result
 

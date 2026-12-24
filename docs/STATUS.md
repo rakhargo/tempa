@@ -6,7 +6,8 @@ TMP-003 is complete. The local preserved-envelope proof passed on FX-01 and merg
 See the [capture and reproduction steps](../fixtures/evidence/TMP-003.md).
 TMP-004 is complete. The provisional decoder and included-failure evidence merged in [PR #8](https://github.com/rakhargo/tempa/pull/8).
 TMP-006 is complete. The initial CLI and shared preparation merged in [PR #7](https://github.com/rakhargo/tempa/pull/7).
-TMP-005 is in review in [PR #11](https://github.com/rakhargo/tempa/pull/11) with FX-04 entry-size resource-limit evidence (`writeBytes` and `instructions` exhaustion); the foundation checkpoint TMP-007 awaits review and merge.
+TMP-005 is complete. [PR #11](https://github.com/rakhargo/tempa/pull/11) merged after independent reproduction of the six FX-04 cases.
+TMP-007 is ready for the joint [foundation review](READY.md). The Runner milestone depends on that decision.
 
 - Check the [task register](TASKS.md) for owners and dependencies.
 - Check the [verification criteria](READY.md) before starting work that depends on the runner.
