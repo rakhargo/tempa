@@ -7,7 +7,8 @@ See the [capture and reproduction steps](../fixtures/evidence/TMP-003.md).
 TMP-004 is complete. The provisional decoder and included-failure evidence merged in [PR #8](https://github.com/rakhargo/tempa/pull/8).
 TMP-006 is complete. The initial CLI and shared preparation merged in [PR #7](https://github.com/rakhargo/tempa/pull/7).
 TMP-005 is complete. [PR #11](https://github.com/rakhargo/tempa/pull/11) merged after independent reproduction of the six FX-04 cases.
-TMP-007 is ready for the joint [foundation review](READY.md). The Runner milestone depends on that decision.
+TMP-007 is in progress. The [foundation review](READY.md) is conditional pending the second clean installation and joint format review.
+See [issue #12](https://github.com/rakhargo/tempa/issues/12) for the handoff. Dependent Runner tasks remain on hold.
 
 - Check the [task register](TASKS.md) for owners and dependencies.
 - Check the [verification criteria](READY.md) before starting work that depends on the runner.
