@@ -36,11 +36,20 @@ impl PriceFeed {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use soroban_sdk::{testutils::Events as _, vec, Env, IntoVal};
+    use soroban_sdk::{
+        testutils::{EnvTestConfig, Events as _},
+        vec, Env, IntoVal,
+    };
+
+    fn test_env() -> Env {
+        Env::new_with_config(EnvTestConfig {
+            capture_snapshot_at_drop: false,
+        })
+    }
 
     #[test]
     fn set_get_and_quote_emit_updated_price() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(PriceFeed, ());
         let client = PriceFeedClient::new(&env, &id);
 
@@ -78,7 +87,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "price not initialized")]
     fn get_price_before_init_panics() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(PriceFeed, ());
         PriceFeedClient::new(&env, &id).get_price();
     }
@@ -86,7 +95,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "price not initialized")]
     fn quote_before_init_panics() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(PriceFeed, ());
         PriceFeedClient::new(&env, &id).quote();
     }

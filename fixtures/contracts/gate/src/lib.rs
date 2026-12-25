@@ -38,11 +38,20 @@ impl Gate {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use soroban_sdk::{testutils::Events as _, vec, Env, IntoVal};
+    use soroban_sdk::{
+        testutils::{EnvTestConfig, Events as _},
+        vec, Env, IntoVal,
+    };
+
+    fn test_env() -> Env {
+        Env::new_with_config(EnvTestConfig {
+            capture_snapshot_at_drop: false,
+        })
+    }
 
     #[test]
     fn enable_execute_and_disable() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(Gate, ());
         let client = GateClient::new(&env, &id);
 
@@ -68,7 +77,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "feature disabled")]
     fn execute_when_disabled_panics() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(Gate, ());
         let client = GateClient::new(&env, &id);
         client.set_enabled(&0);
@@ -78,7 +87,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "flag must be 0 or 1")]
     fn invalid_flag_panics() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(Gate, ());
         GateClient::new(&env, &id).set_enabled(&2);
     }
@@ -86,7 +95,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "flag not initialized")]
     fn is_enabled_before_init_panics() {
-        let env = Env::default();
+        let env = test_env();
         let id = env.register(Gate, ());
         GateClient::new(&env, &id).is_enabled();
     }
