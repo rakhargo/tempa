@@ -8,7 +8,7 @@ Keep dependent work blocked until the relevant checks pass.
 
 **Passed for local Quickstart on protocol 30.** Both maintainers verified [the same revision](EVIDENCE.md#tmp-007--foundation-review)
 and [reviewed the handoff](https://github.com/rakhargo/tempa/pull/14#pullrequestreview-6503945213).
-TMP-008, TMP-010 and TMP-012 can start after [PR #14](https://github.com/rakhargo/tempa/pull/14) merges.
+[PR #14](https://github.com/rakhargo/tempa/pull/14) merged and the [main checks](https://github.com/rakhargo/tempa/actions/runs/51791014714) passed. TMP-008, TMP-010 and TMP-012 are ready.
 The [dependency decision](EVIDENCE.md#dependency-decision) limits this result to local development.
 
 - [x] Both maintainers can install, build, check types and run unit tests from a clean checkout.
