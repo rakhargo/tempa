@@ -7,7 +7,9 @@ See the [capture and reproduction steps](../fixtures/evidence/TMP-003.md).
 TMP-004 is complete. The provisional decoder and included-failure evidence merged in [PR #8](https://github.com/rakhargo/tempa/pull/8).
 TMP-006 is complete. The initial CLI and shared preparation merged in [PR #7](https://github.com/rakhargo/tempa/pull/7).
 TMP-005 is complete. [PR #11](https://github.com/rakhargo/tempa/pull/11) merged after independent reproduction of the six FX-04 cases.
-TMP-007 is ready for the joint [foundation review](READY.md). The Runner milestone depends on that decision.
+TMP-007 passed all eight [foundation checks](READY.md#foundation-tmp-007) for local protocol 30.
+[PR #14](https://github.com/rakhargo/tempa/pull/14) is in review. Its merge opens TMP-008, TMP-010 and TMP-012.
+The [dependency decision](EVIDENCE.md#dependency-decision) requires mitigation before Testnet access.
 
 - Check the [task register](TASKS.md) for owners and dependencies.
 - Check the [verification criteria](READY.md) before starting work that depends on the runner.

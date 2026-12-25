@@ -4,6 +4,21 @@ The CLI and the local Workbench call one TypeScript core. The core owns each att
 
 ## Scenario
 
+### Foundation review (TMP-007)
+
+The [FX-01 example](../fixtures/scenarios/fx-01.json) and [runtime aliases](../fixtures/scenarios/quickstart.runtime.json)
+are the starting point for TMP-008. Both use draft schema version 1.
+Keep typed `u32` arguments as canonical decimal strings. Validate references and distinct resolved accounts before preparation.
+The current CLI targets loopback standalone Quickstart on protocol 30.
+Its baseline predicts a return. The baseline command discards the frozen envelope on exit.
+
+TMP-008 must define the supported argument and assertion types, exact ranges, runtime limits and network selection.
+The maintainers checked the [draft fixture interfaces](https://github.com/rakhargo/tempa/tree/098163479df08594e02ce25a0045fee038d907b1/fixtures/contracts) for TMP-008.
+FX-02 uses `set_price(value: u32)`, `get_price() -> u32` and `quote() -> u32`. The quote emits `Quote` with the current price.
+FX-03 uses `set_enabled(flag: u32)` with 0 or 1, `is_enabled() -> u32` and `execute() -> u32`.
+An enabled call emits `Executed`. A disabled call traps. TMP-012 must verify these interfaces in the reset harness.
+TMP-009 must keep the signed envelope in memory across stages and confirm B’s relevant change before A submission.
+
 A versioned JSON file identifies the network, contract, two test actors, invocations, typed arguments and assertions.
 Resolve actor aliases locally. Reject unsupported networks, invalid values and identical source accounts before submission.
 Keep keys outside scenario files and reports.
@@ -23,6 +38,13 @@ Cancellation stops the local wait. It cannot reverse a submission.
 Changes to a prepared scenario require a new attempt.
 
 ## Evidence
+
+The [baseline report](../packages/core/src/runner/baseline.ts) and [decoder](../packages/core/src/evidence/decode.ts)
+use compatible availability tags. Consolidate `Evidence<T>` and `Observation<T>` through one shared definition during TMP-008 and TMP-010.
+Keep raw field presence and typed XDR in the capture. A missing list is unavailable even when the SDK returns an empty list.
+Use the included RPC status and v4 operation metadata for committed effects. Retain rolled-back events only as diagnostics.
+TMP-010 must handle unknown metadata variants and malformed inputs explicitly. TMP-017 owns the versioned report and CLI exit behavior.
+The current CLI leaves assertions unevaluated. [TMP-007 findings](EVIDENCE.md#tmp-007--foundation-review) cover the tested versions and remaining risks.
 
 Use a version-specific adapter for RPC and XDR. Preserve field presence and the source of each observation.
 Distinguish observed values, unavailable data and inapplicable fields. Keep empty lists distinct from missing fields.

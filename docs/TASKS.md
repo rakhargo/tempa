@@ -12,7 +12,7 @@ Check open pull requests for work in progress. Dependency numbers refer to TMP I
 | TMP-004 | Prove evidence availability and XDR decoding · [investigation](../fixtures/evidence/TMP-004.md) | 003 | @Fatihmaull | [Done](https://github.com/rakhargo/tempa/pull/8) |
 | TMP-005 | Validate resource-sensitive or TTL case · [evidence](../fixtures/evidence/TMP-005.md) | 003 | @Fatihmaull | [Done](https://github.com/rakhargo/tempa/pull/11) |
 | TMP-006 | Establish initial core schema and CLI simulation slice · [evidence](../fixtures/evidence/TMP-006.md) | 001, 002 | @rakhargo | [Done](https://github.com/rakhargo/tempa/pull/7) |
-| TMP-007 | Verify the foundation and document unresolved assumptions | 003, 004, 005, 006 | @rakhargo | Ready |
+| TMP-007 | Verify the foundation and document unresolved assumptions · [checkpoint](READY.md#foundation-tmp-007) | 003, 004, 005, 006 | @rakhargo | [Review](https://github.com/rakhargo/tempa/pull/14) |
 | TMP-008 | Finalize validated v1 scenario and runtime contract | 007 | @rakhargo | Backlog |
 | TMP-009 | Production shared staged transaction runner | 008 | @rakhargo | Backlog |
 | TMP-010 | Normalize simulation and actual evidence | 007 | @Fatihmaull | Backlog |

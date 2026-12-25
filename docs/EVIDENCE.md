@@ -60,6 +60,101 @@ All 60 unit tests passed locally, confirming conservative attribution on real ca
 The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/51388094493) passed on the independently verified revision.
 [PR #11](https://github.com/rakhargo/tempa/pull/11) merged as [352f6fc](https://github.com/rakhargo/tempa/commit/352f6fc119c7f785fd89a26dd698ab1de509eebd).
 
+## TMP-007 · Foundation review
+
+The [foundation checklist](READY.md#foundation-tmp-007) records the joint decision.
+The following results cover a fresh Linux checkout of [c2131ff](https://github.com/rakhargo/tempa/commit/c2131ff740ebb3aca2a1507eb58c5ca31add9bfa).
+The [main Baseline run](https://github.com/rakhargo/tempa/actions/runs/51620976705) passed on the same revision.
+Both maintainers reproduced the foundation on `c2131ff` and agreed on the [scenario and evidence handoff](DESIGN.md#foundation-review-tmp-007).
+See the [second installation record](https://github.com/rakhargo/tempa/issues/12#issuecomment-8055346216) and [joint review](https://github.com/rakhargo/tempa/pull/14#pullrequestreview-6503945213).
+
+### Reproduction on macOS
+
+Fatih reported a fresh macOS 27.2.1 arm64 clone with Node.js 24.13.0, npm 11.6.2, Rust 1.100.0 and Stellar CLI 30.0.1.
+He ran `npm ci --no-audit --no-fund`, `npm run check` and `npm exec --offline -- tempa --help`.
+Type checking, both workspace builds and all 60 tests across eight files passed.
+Quickstart used protocol 30, RPC 30.0.1 and Captive Core v30.0.0.
+
+- FX-01 validation and simulation predicted u32 11 at ledger 272987. JSON stdout matched the saved report.
+- The four envelope cases returned 11 and 21, then stopped A in both negative controls.
+- The read-only response omitted `stateChanges`. The failed simulation and included failure were distinct.
+  The included failure landed at ledger 273014 with hash `aabb3c1206038ba5aa5f091da4efb59d67d123d4c104a03d5c88aae270dd52c9`.
+- All six FX-04 attempts matched the expected outcomes. The references above belong to the macOS ledger.
+
+### Reproduction on Linux
+
+Fedora 44 x86_64 used Node.js 24.13.0, npm 11.6.2, TypeScript 7.1.2, Vitest 5.1.2, Stellar SDK 17.5.0,
+Zod 4.6.7, Rust 1.100.0 with `wasm32v1-none` and Stellar CLI 30.0.1.
+The initial and final Git status showed a clean checkout. The standard install enabled lifecycle scripts.
+Type checking and both workspace builds passed. All 60 tests passed across eight files.
+
+```sh
+npm ci
+npm run check
+npm exec --offline -- tempa --help
+fixtures/scripts/quickstart.sh start
+fixtures/scripts/quickstart.sh health
+for op in deploy reset get smoke reset get; do fixtures/scripts/quickstart.sh "$op" || exit 1; done
+node scripts/spikes/preserved-envelope.mjs
+node scripts/spikes/evidence-controls.mjs
+npm exec --offline -- tempa validate fixtures/scenarios/fx-01.json --config fixtures/scenarios/quickstart.runtime.json
+npm exec --offline -- tempa simulate fixtures/scenarios/fx-01.json --config fixtures/scenarios/quickstart.runtime.json --json --out artifacts/TMP-006.json > artifacts/stdout.json
+cmp artifacts/TMP-006.json artifacts/stdout.json
+fixtures/scripts/quickstart.sh get
+for op in deploy-resource reset-resource get-resource smoke-resource; do fixtures/scripts/quickstart.sh "$op" || exit 1; done
+node scripts/spikes/resource-ttl.mjs
+fixtures/scripts/quickstart.sh get-resource
+fixtures/scripts/quickstart.sh health
+```
+
+The [pinned Quickstart image](../fixtures/scripts/quickstart.sh) reported healthy at ledgers 32 and 136.
+RPC 30.0.1 and Core v30.0.0 ran protocol 30 on the standalone network.
+The [fixture instructions](../fixtures/README.md) reproduce the deployments.
+Both Wasm digests matched the previous [counter](../fixtures/evidence/TMP-002.md) and [resource](../fixtures/evidence/TMP-005.md) records.
+
+### Foundation checks on the fresh ledger
+
+| Check | Observation |
+| --- | --- |
+| [Control](../fixtures/evidence/TMP-003.md) | A succeeded at ledger 67. The return, event and counter all showed 11. |
+| Preserved A | B wrote 20 at ledger 69. A returned 21 at ledger 70. A had one simulation, identical signed bytes and the same hash at inclusion. |
+| Submission guards | Rejected and unconfirmed B each stopped A. The trace recorded zero submissions of A for both cases. |
+| [Decoder controls](../fixtures/evidence/TMP-004.md) | The v4 metadata showed the counter change from 20 to 21. The read-only simulation omitted state changes. The trap produced an included failure at ledger 78 after B wrote at 77. Synthetic missing and empty arrays were checked separately. |
+| [Resource limits](../fixtures/evidence/TMP-005.md) | Both controls succeeded. At ledger 129, A exceeded the write budget (1,104 vs 112 bytes). At ledger 132, it exceeded the instruction budget (478,563 vs 452,936). The decoder identified each from result and metadata XDR. The diagnostic evidence resolved the cause, so the TTL fallback was unnecessary. |
+| [CLI baseline](../fixtures/evidence/TMP-006.md) | The CLI predicted u32 11 at ledger 80. JSON stdout and the report matched exactly. The counter stayed at 10. Assertions remained unevaluated. |
+
+Local transaction hashes for this disposable ledger:
+
+| Case | A transaction hash |
+| --- | --- |
+| Control | `71fbf7f9782aeab40c235a856356fa5d9df9450506749c31c785a41c7c226f47` |
+| Interleaved | `c373e2e2c8d7ced9f5ea1ec3929111f06398794d82cbc6fa08f7c878d1471756` |
+| Included failure | `d012c14b5cc5912d906d727d88a70b8a0db250f8cc17603307b3fe098496aee4` |
+| Write limit | `bc0e9e33e20760c33dc26e2da4b0f38d408aed43aadf12e0d21eaf965d20f7db` |
+| Instruction limit | `e51d1e1e193a35b6896b4cf04784f68ba3ffa348246deda79b28e57bf6b62402` |
+
+### Review outcome and limits
+
+- Both maintainers agreed to consolidate the availability tags in TMP-008 and TMP-010.
+  Preserve typed XDR and field presence. Use operation events for committed contract effects.
+  Mark malformed data and unsupported metadata variants as unavailable with a reason.
+  The CLI slice supports local FX-01 and typed u32 values. The v4 decoder needs further checks for other metadata versions.
+- The controls reproduce write and instruction exhaustion on the pinned network. Other protocol versions may change the limits or diagnostics.
+  The price and flag cases still require integrated runner tests. Testnet coverage remains pending.
+
+### Dependency decision
+
+Both maintainers accept the current lockfile only for development against trusted, local Quickstart on protocol 30.
+The runtime audit (`npm audit --omit=dev`) reported two high-severity entries on one dependency path.
+Stellar SDK 17.5.0 pins Axios 1.20.0. See [the review in #12](https://github.com/rakhargo/tempa/issues/12#issuecomment-8055346216).
+The CLI checks the loopback URL and network identity. Simulation uses fetch with redirects disabled.
+The SDK still handles network identification, version lookup and account reads.
+
+TMP-008 must retain the local boundary. Before enabling Testnet or external RPC, the runner owner must
+verify a compatible patched dependency or replace the affected HTTP calls with an allowlisted transport that rejects redirects.
+Check the resulting dependency tree, repeat the runtime audit and test the transport and local scenarios before expansion.
+The foundation decision covers local development only. The audit findings remain open.
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.

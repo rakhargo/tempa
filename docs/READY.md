@@ -1,19 +1,24 @@
 # Verification criteria
 
-All checkpoints await verification. Both maintainers review the [evidence](EVIDENCE.md).
+Both maintainers review the [evidence](EVIDENCE.md) for each checkpoint.
 Record a result of Passed, Conditional or Blocked. Identify any assumptions that still need tests.
 Keep dependent work blocked until the relevant checks pass.
 
 ## Foundation (TMP-007)
 
-- [ ] Both maintainers can install, build, check types and run unit tests from a clean checkout.
-- [ ] CI passes. Record tool versions, Quickstart health, protocol versions and fixture deployment steps.
-- [ ] A succeeds in a control run without B.
-- [ ] B changes the target state. A retains the same signed bytes and hash with no second simulation.
-- [ ] Tests show that a failed or unconfirmed B prevents submission of A.
-- [ ] Decode returns, events and a state change. Include a confirmed failure and missing data controls.
-- [ ] Confirm the resource or TTL case with diagnostics. Record a fallback experiment if the cause remains unclear.
-- [ ] Review the scenario and evidence formats, supported versions and remaining dependencies.
+**Passed for local Quickstart on protocol 30.** Both maintainers verified [the same revision](EVIDENCE.md#tmp-007--foundation-review)
+and [reviewed the handoff](https://github.com/rakhargo/tempa/pull/14#pullrequestreview-6503945213).
+TMP-008, TMP-010 and TMP-012 can start after [PR #14](https://github.com/rakhargo/tempa/pull/14) merges.
+The [dependency decision](EVIDENCE.md#dependency-decision) limits this result to local development.
+
+- [x] Both maintainers can install, build, check types and run unit tests from a clean checkout.
+- [x] CI passes. Record tool versions, Quickstart health, protocol versions and fixture deployment steps.
+- [x] A succeeds in a control run without B.
+- [x] B changes the target state. A retains the same signed bytes and hash with no second simulation.
+- [x] Tests show that a failed or unconfirmed B prevents submission of A.
+- [x] Decode returns, events and a state change. Include a confirmed failure and missing data controls.
+- [x] Confirm the resource or TTL case with diagnostics. Record a fallback experiment if the cause remains unclear.
+- [x] Review the scenario and evidence formats, supported versions and remaining dependencies.
 
 ## Runner (TMP-014)
 
