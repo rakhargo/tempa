@@ -34,3 +34,60 @@ impl Gate {
         state
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use soroban_sdk::{testutils::Events as _, vec, Env, IntoVal};
+
+    #[test]
+    fn enable_execute_and_disable() {
+        let env = Env::default();
+        let id = env.register(Gate, ());
+        let client = GateClient::new(&env, &id);
+
+        client.set_enabled(&1);
+        assert_eq!(client.is_enabled(), 1);
+        assert_eq!(client.execute(), 1);
+        assert_eq!(
+            env.events().all(),
+            vec![
+                &env,
+                (
+                    id,
+                    (symbol_short!("executed"),).into_val(&env),
+                    1u32.into_val(&env)
+                )
+            ]
+        );
+
+        client.set_enabled(&0);
+        assert_eq!(client.is_enabled(), 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "feature disabled")]
+    fn execute_when_disabled_panics() {
+        let env = Env::default();
+        let id = env.register(Gate, ());
+        let client = GateClient::new(&env, &id);
+        client.set_enabled(&0);
+        client.execute();
+    }
+
+    #[test]
+    #[should_panic(expected = "flag must be 0 or 1")]
+    fn invalid_flag_panics() {
+        let env = Env::default();
+        let id = env.register(Gate, ());
+        GateClient::new(&env, &id).set_enabled(&2);
+    }
+
+    #[test]
+    #[should_panic(expected = "flag not initialized")]
+    fn is_enabled_before_init_panics() {
+        let env = Env::default();
+        let id = env.register(Gate, ());
+        GateClient::new(&env, &id).is_enabled();
+    }
+}

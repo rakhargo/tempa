@@ -16,6 +16,8 @@ Status: early preparation for [TMP-012](../../docs/TASKS.md) (`TMP-012` remains 
 ## Reproduction
 
 ```sh
+cargo test --locked --manifest-path fixtures/contracts/price/Cargo.toml
+cargo test --locked --manifest-path fixtures/contracts/gate/Cargo.toml
 fixtures/scripts/prep-fx02-fx03.sh deploy
 fixtures/scripts/prep-fx02-fx03.sh reset
 fixtures/scripts/prep-fx02-fx03.sh smoke
