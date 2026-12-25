@@ -13,7 +13,10 @@ The current CLI targets loopback standalone Quickstart on protocol 30.
 Its baseline predicts a return. The baseline command discards the frozen envelope on exit.
 
 TMP-008 must define the supported argument and assertion types, exact ranges, runtime limits and network selection.
-Check the price and flag interfaces against the fixture owner’s definitions before enabling those scenarios.
+The maintainers checked the [draft fixture interfaces](https://github.com/rakhargo/tempa/tree/098163479df08594e02ce25a0045fee038d907b1/fixtures/contracts) for TMP-008.
+FX-02 uses `set_price(value: u32)`, `get_price() -> u32` and `quote() -> u32`. The quote emits `Quote` with the current price.
+FX-03 uses `set_enabled(flag: u32)` with 0 or 1, `is_enabled() -> u32` and `execute() -> u32`.
+An enabled call emits `Executed`. A disabled call traps. TMP-012 must verify these interfaces in the reset harness.
 TMP-009 must keep the signed envelope in memory across stages and confirm B’s relevant change before A submission.
 
 A versioned JSON file identifies the network, contract, two test actors, invocations, typed arguments and assertions.
