@@ -12,12 +12,12 @@ Check open pull requests for work in progress. Dependency numbers refer to TMP I
 | TMP-004 | Prove evidence availability and XDR decoding · [investigation](../fixtures/evidence/TMP-004.md) | 003 | @Fatihmaull | [Done](https://github.com/rakhargo/tempa/pull/8) |
 | TMP-005 | Validate resource-sensitive or TTL case · [evidence](../fixtures/evidence/TMP-005.md) | 003 | @Fatihmaull | [Done](https://github.com/rakhargo/tempa/pull/11) |
 | TMP-006 | Establish initial core schema and CLI simulation slice · [evidence](../fixtures/evidence/TMP-006.md) | 001, 002 | @rakhargo | [Done](https://github.com/rakhargo/tempa/pull/7) |
-| TMP-007 | Verify the foundation and document unresolved assumptions · [checkpoint](READY.md#foundation-tmp-007) | 003, 004, 005, 006 | @rakhargo | [Review](https://github.com/rakhargo/tempa/pull/14) |
-| TMP-008 | Finalize validated v1 scenario and runtime contract | 007 | @rakhargo | Backlog |
+| TMP-007 | Verify the foundation and document unresolved assumptions · [checkpoint](READY.md#foundation-tmp-007) | 003, 004, 005, 006 | @rakhargo | [Done](https://github.com/rakhargo/tempa/pull/14) |
+| TMP-008 | Finalize validated v1 scenario and runtime contract | 007 | @rakhargo | Ready |
 | TMP-009 | Production shared staged transaction runner | 008 | @rakhargo | Backlog |
-| TMP-010 | Normalize simulation and actual evidence | 007 | @Fatihmaull | Backlog |
+| TMP-010 | Normalize simulation and actual evidence | 007 | @Fatihmaull | Ready |
 | TMP-011 | Harden lifecycle, control and failure-path tests | 009 | @Fatihmaull | Backlog |
-| TMP-012 | Build repeatable fixture setup/reset harness | 002, 007 | @Fatihmaull | Backlog |
+| TMP-012 | Build repeatable fixture setup/reset harness | 002, 007 | @Fatihmaull | Ready |
 | TMP-013 | Scaffold local Workbench service and shared stage interface | 008 | @rakhargo | Backlog |
 | TMP-014 | Verify the runner and normalized CLI output together | 009, 010, 011, 012, 013 | @rakhargo | Backlog |
 | TMP-015 | Implement pure drift comparison/classification | 010, 014 | @Fatihmaull | Backlog |

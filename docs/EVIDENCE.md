@@ -68,6 +68,10 @@ The [main Baseline run](https://github.com/rakhargo/tempa/actions/runs/516209767
 Both maintainers reproduced the foundation on `c2131ff` and agreed on the [scenario and evidence handoff](DESIGN.md#foundation-review-tmp-007).
 See the [second installation record](https://github.com/rakhargo/tempa/issues/12#issuecomment-8055346216) and [joint review](https://github.com/rakhargo/tempa/pull/14#pullrequestreview-6503945213).
 
+Fatih [approved the final checklist](https://github.com/rakhargo/tempa/pull/14#pullrequestreview-6507299973) on `7ebc8f5`.
+[PR #14](https://github.com/rakhargo/tempa/pull/14) merged as [b79a45d](https://github.com/rakhargo/tempa/commit/b79a45d6774407a65758362619468dc394a32014).
+The merged tree matched the reviewed revision and the [post-merge CI](https://github.com/rakhargo/tempa/actions/runs/51791014714) passed.
+
 ### Reproduction on macOS
 
 Fatih reported a fresh macOS 27.2.1 arm64 clone with Node.js 24.13.0, npm 11.6.2, Rust 1.100.0 and Stellar CLI 30.0.1.
