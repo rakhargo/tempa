@@ -159,6 +159,11 @@ verify a compatible patched dependency or replace the affected HTTP calls with a
 Check the resulting dependency tree, repeat the runtime audit and test the transport and local scenarios before expansion.
 The foundation decision covers local development only. The audit findings remain open.
 
+## TMP-012 · Repeatable fixture harness
+
+The [unified Quickstart harness](../fixtures/scripts/quickstart.sh) and four Soroban fixture contracts (`counter`, `price`, `gate`, `resource`) passed local protocol 30 repeatability and preserved-envelope checks recorded in [TMP-012.md](../fixtures/evidence/TMP-012.md) and [TMP-012.json](../fixtures/evidence/TMP-012.json).
+Two full dirty/trapped -> `reset-all` -> `check-all` passes restored every fixture state identically (`counter = 10`, `price = 100`, `gate = 1`, `resource = 32 bytes / head 97`), `cargo test --locked` passed for `price` (3/3) and `gate` (4/4), and preserved-envelope checks verified `FX-02` return drift (`100 -> 80`) and `FX-03` included trap failure (`invokeHostFunctionTrapped`) alongside `FX-01` and `FX-04`.
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.
