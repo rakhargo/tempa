@@ -1,5 +1,6 @@
 import { Keypair, xdr } from "@stellar/stellar-sdk";
 import { TempaError } from "../errors.js";
+import type { Evidence } from "../evidence/observation.js";
 import type { ResolvedScenario } from "../scenario/schema.js";
 import { freezeSignedEnvelope } from "../stellar/frozen-envelope.js";
 import type { FrozenEnvelope } from "../stellar/frozen-envelope.js";
@@ -7,10 +8,7 @@ import { prepareInvocation } from "../stellar/prepare-invocation.js";
 import type { CapturedSimulation } from "../stellar/prepare-invocation.js";
 import type { BaselineTransport } from "../stellar/quickstart-transport.js";
 
-export type Evidence<T> =
-  | { status: "observed"; value: T }
-  | { status: "unavailable"; reason: string }
-  | { status: "not_applicable"; reason: string };
+export type { Evidence };
 
 export interface BaselineReport {
   schemaVersion: 1;
