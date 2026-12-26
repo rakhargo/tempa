@@ -17,7 +17,7 @@ Check open pull requests for work in progress. Dependency numbers refer to TMP I
 | TMP-009 | Production shared staged transaction runner | 008 | @rakhargo | Backlog |
 | TMP-010 | Normalize simulation and actual evidence | 007 | @Fatihmaull | Ready |
 | TMP-011 | Harden lifecycle, control and failure-path tests | 009 | @Fatihmaull | Backlog |
-| TMP-012 | Build repeatable fixture setup/reset harness | 002, 007 | @Fatihmaull | Ready |
+| TMP-012 | Build repeatable fixture setup/reset harness · [evidence](../fixtures/evidence/TMP-012.md) | 002, 007 | @Fatihmaull | [Review](https://github.com/rakhargo/tempa/pull/16) |
 | TMP-013 | Scaffold local Workbench service and shared stage interface | 008 | @rakhargo | Backlog |
 | TMP-014 | Verify the runner and normalized CLI output together | 009, 010, 011, 012, 013 | @rakhargo | Backlog |
 | TMP-015 | Implement pure drift comparison/classification | 010, 014 | @Fatihmaull | Backlog |

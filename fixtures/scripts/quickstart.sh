@@ -304,6 +304,14 @@ if [[ -n "$target" ]]; then
     deploy|setup|reset|get|check|smoke|verify) ;;
     *) usage ;;
   esac
+  case "$target" in
+    counter|price|gate|resource|all) ;;
+    *)
+      echo "Unknown fixture '$target'. Expected one of: counter, price, gate, resource, all." >&2
+      exit 2
+      ;;
+  esac
+  [[ "$cmd" != get || "$target" != all ]] || usage
 else
   case "$cmd" in
     deploy|reset|get|smoke) target=counter ;;
