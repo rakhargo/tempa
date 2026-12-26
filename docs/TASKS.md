@@ -15,7 +15,7 @@ Check open pull requests for work in progress. Dependency numbers refer to TMP I
 | TMP-007 | Verify the foundation and document unresolved assumptions · [checkpoint](READY.md#foundation-tmp-007) | 003, 004, 005, 006 | @rakhargo | [Done](https://github.com/rakhargo/tempa/pull/14) |
 | TMP-008 | Finalize validated v1 scenario and runtime contract | 007 | @rakhargo | Ready |
 | TMP-009 | Production shared staged transaction runner | 008 | @rakhargo | Backlog |
-| TMP-010 | Normalize simulation and actual evidence | 007 | @Fatihmaull | Ready |
+| TMP-010 | Normalize simulation and actual evidence · [evidence](../fixtures/evidence/TMP-010.md) | 007 | @Fatihmaull | [Review](https://github.com/rakhargo/tempa/pull/17) |
 | TMP-011 | Harden lifecycle, control and failure-path tests | 009 | @Fatihmaull | Backlog |
 | TMP-012 | Build repeatable fixture setup/reset harness | 002, 007 | @Fatihmaull | Ready |
 | TMP-013 | Scaffold local Workbench service and shared stage interface | 008 | @rakhargo | Backlog |
