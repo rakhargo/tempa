@@ -159,6 +159,12 @@ verify a compatible patched dependency or replace the affected HTTP calls with a
 Check the resulting dependency tree, repeat the runtime audit and test the transport and local scenarios before expansion.
 The foundation decision covers local development only. The audit findings remain open.
 
+## TMP-010 · Normalized simulation and actual evidence
+
+Consolidated `Observation<T>` and `Evidence<T>` into one shared [observation module](../packages/core/src/evidence/observation.ts) reused by [baseline preparation](../packages/core/src/runner/baseline.ts) and the protocol-30 normalization adapter in [normalize.ts](../packages/core/src/evidence/normalize.ts).
+The adapter normalizes simulation and execution captures across protocol 30, preserves provenance and exact integers as typed decimal strings, extracts canonical `LedgerKey` mutations and committed `v4` operation events separately from fee/sequence/TTL bookkeeping and rolled-back diagnostics, distinguishes non-included outcomes (`REJECTED`, `TIMEOUT`, `CANCELLED`, `NOT_SUBMITTED`), derives `ledgerDistance`, and summarizes unavailable or inapplicable fields.
+See [TMP-010.md](../fixtures/evidence/TMP-010.md).
+
 ## Recording a result
 
 For each result, record the task, acceptance criteria, revision, environment, exact command, outcome and limitations.
