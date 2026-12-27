@@ -4,6 +4,14 @@ The CLI and the local Workbench call one TypeScript core. The core owns each att
 
 ## Scenario
 
+### Runner handoff (TMP-008)
+
+Both interfaces must use the same scenario parser and alias resolution rules.
+The scenario declares the two calls and assertions. The runtime configuration supplies local identities, aliases and limits.
+Keep invocation arguments separate from normalized return and event evidence. The fixture inputs use exact decimal u32 strings.
+TMP-010 owns the shared availability tags. TMP-009 owns the submission lifecycle and passes raw RPC data to the adapter.
+An absent execution capture cannot establish that submission stopped. Inclusion can remain unknown after timeout or cancellation.
+
 ### Foundation review (TMP-007)
 
 The [FX-01 example](../fixtures/scenarios/fx-01.json) and [runtime aliases](../fixtures/scenarios/quickstart.runtime.json)
