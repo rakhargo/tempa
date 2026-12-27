@@ -8,7 +8,9 @@ TMP-004 is complete. The provisional decoder and included-failure evidence merge
 TMP-006 is complete. The initial CLI and shared preparation merged in [PR #7](https://github.com/rakhargo/tempa/pull/7).
 TMP-005 is complete. [PR #11](https://github.com/rakhargo/tempa/pull/11) merged after independent reproduction of the six FX-04 cases.
 TMP-007 passed all eight [foundation checks](READY.md#foundation-tmp-007) for local protocol 30.
-[PR #14](https://github.com/rakhargo/tempa/pull/14) merged as [b79a45d](https://github.com/rakhargo/tempa/commit/b79a45d6774407a65758362619468dc394a32014). TMP-008, TMP-010 and TMP-012 are ready for local development.
+[PR #14](https://github.com/rakhargo/tempa/pull/14) merged as [b79a45d](https://github.com/rakhargo/tempa/commit/b79a45d6774407a65758362619468dc394a32014).
+TMP-012 is complete. [PR #16](https://github.com/rakhargo/tempa/pull/16) added the four-fixture harness and passed [independent reset checks](../fixtures/evidence/TMP-012.md#independent-reproduction).
+TMP-008 and TMP-010 share the scenario and evidence handoff. TMP-009 depends on TMP-008.
 The [dependency decision](EVIDENCE.md#dependency-decision) requires mitigation before Testnet access.
 
 - Check the [task register](TASKS.md) for owners and dependencies.
