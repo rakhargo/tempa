@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-02-price",
+  "network": "local",
+  "original": {
+    "actor": "actorA",
+    "contract": "fixture:price",
+    "method": "quote",
+    "args": []
+  },
+  "interleaver": {
+    "actor": "actorB",
+    "contract": "fixture:price",
+    "method": "set_price",
+    "args": [
+      {
+        "type": "u32",
+        "value": "80"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "original-result",
+      "type": "expectedOutcome",
+      "value": "SUCCESS"
+    },
+    {
+      "id": "minimum-price",
+      "type": "minReturn",
+      "value": {
+        "type": "u32",
+        "value": "90"
+      }
+    },
+    {
+      "id": "quote-event",
+      "type": "requireEvent",
+      "contract": "fixture:price",
+      "topics": [
+        {
+          "type": "symbol",
+          "value": "quote"
+        }
+      ]
+    }
+  ]
+}

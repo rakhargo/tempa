@@ -44,7 +44,7 @@ The core and CLI packages build into their respective `dist` directories.
 
 ## Local CLI preview
 
-Set up the [Quickstart counter fixture](fixtures/README.md) and select the documented Stellar CLI and Rust versions.
+Set up the [local fixtures](fixtures/README.md) and select the documented Stellar CLI and Rust versions.
 From the repository root, run:
 
 ```sh
@@ -57,7 +57,7 @@ The CLI resolves the local fixture aliases, validates the scenario and prepares 
 It reports the predicted return, simulation fields and prepared transaction identity.
 It neither submits transactions nor evaluates assertions at this stage. Its signed envelope stays in memory until the process exits.
 Add `--out <file>` to save the baseline JSON.
-The [draft schema and verification results](fixtures/evidence/TMP-006.md) describe the supported inputs.
+See the [v1 input contract](docs/SCENARIO.md) and [baseline example](fixtures/evidence/TMP-006.md).
 
 ## Project documentation
 

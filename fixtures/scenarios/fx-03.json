@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-03-gate",
+  "network": "local",
+  "original": {
+    "actor": "actorA",
+    "contract": "fixture:gate",
+    "method": "execute",
+    "args": []
+  },
+  "interleaver": {
+    "actor": "actorB",
+    "contract": "fixture:gate",
+    "method": "set_enabled",
+    "args": [
+      {
+        "type": "u32",
+        "value": "0"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "original-result",
+      "type": "expectedOutcome",
+      "value": "FAILED"
+    }
+  ]
+}

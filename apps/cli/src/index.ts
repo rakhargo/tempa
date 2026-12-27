@@ -62,7 +62,7 @@ async function main(): Promise<void> {
     console.log(`Validated scenario ${scenario.id} with distinct local actor references.`);
     return;
   }
-  const transport = createQuickstartTransport(resolved.rpcUrl);
+  const transport = createQuickstartTransport(resolved.rpcUrl, resolved.limits.rpcTimeoutMs);
   const signer = loadOriginalSigner(scenario, config);
   const { report } = await prepareScenarioBaseline(resolved, transport, signer);
   const serialized = JSON.stringify(report, null, 2) + "\n";

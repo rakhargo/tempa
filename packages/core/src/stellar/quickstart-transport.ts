@@ -1,3 +1,4 @@
+import { rpcTimeoutMs } from "../scenario/limits.js";
 import { Networks, rpc } from "@stellar/stellar-sdk";
 import { runtimeConfigSchema } from "../scenario/schema.js";
 import { TempaError } from "../errors.js";
@@ -12,11 +13,12 @@ export interface BaselineTransport extends PreparationTransport {
 }
 
 /** A local read and simulation transport for the initial CLI slice. */
-export function createQuickstartTransport(rpcUrl: string): BaselineTransport {
+export function createQuickstartTransport(rpcUrl: string, requestMs?: number): BaselineTransport {
+  const timeout = rpcTimeoutMs.parse(requestMs);
   if (!runtimeConfigSchema.shape.rpcUrl.safeParse(rpcUrl).success) {
     throw new TempaError("Expected a local Quickstart RPC URL");
   }
-  const server = new rpc.Server(rpcUrl, { allowHttp: true, timeout: 5_000 });
+  const server = new rpc.Server(rpcUrl, { allowHttp: true, timeout });
   return {
     async verifyNetwork() {
       const network = await server.getNetwork();
@@ -38,7 +40,7 @@ export function createQuickstartTransport(rpcUrl: string): BaselineTransport {
           method: "simulateTransaction",
           params: { transaction: transaction.toXDR() },
         }),
-        signal: AbortSignal.timeout(5_000),
+        signal: AbortSignal.timeout(timeout),
         redirect: "error",
       });
       if (!response.ok) throw new TempaError("Simulation RPC request failed");
