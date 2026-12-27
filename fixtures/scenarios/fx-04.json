@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-04-resource",
+  "network": "local",
+  "original": {
+    "actor": "actorA",
+    "contract": "fixture:resource",
+    "method": "touch_write",
+    "args": []
+  },
+  "interleaver": {
+    "actor": "actorB",
+    "contract": "fixture:resource",
+    "method": "set_size",
+    "args": [
+      {
+        "type": "u32",
+        "value": "1024"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "original-result",
+      "type": "expectedOutcome",
+      "value": "FAILED"
+    }
+  ]
+}

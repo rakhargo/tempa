@@ -41,6 +41,12 @@ and observation shape were reviewed and accepted.
 The [baseline CI](https://github.com/rakhargo/tempa/actions/runs/51084379290) passed all 23 unit tests.
 [PR #8](https://github.com/rakhargo/tempa/pull/8) merged into `main` as [1587da5](https://github.com/rakhargo/tempa/commit/1587da51e57ca4cd1d249fa252b409ffa570f805).
 
+## TMP-008 · V1 input validation
+
+The [validation record](../fixtures/evidence/TMP-008.md) covers the [scenario and runtime contract](SCENARIO.md).
+All four reset fixtures passed local CLI validation and simulation. No attempt submitted either transaction.
+The recorded assertions await TMP-016.
+
 ## TMP-006 · Initial schema and CLI
 
 The [CLI verification](../fixtures/evidence/TMP-006.md) used the real FX-01 fixture on local Quickstart.

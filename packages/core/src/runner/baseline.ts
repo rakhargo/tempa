@@ -39,7 +39,7 @@ export async function prepareScenarioBaseline(
   if (signer.publicKey() !== resolved.original.source) throw new TempaError("Original signing identity does not match the resolved actor");
   if (resolved.original.source === resolved.interleaver.source) throw new TempaError("Actors must use distinct accounts");
   const version = await transport.verifyNetwork();
-  const { assembled, baseline } = await prepareInvocation(resolved.original, transport);
+  const { assembled, baseline } = await prepareInvocation(resolved.original, transport, resolved.limits.transactionTimeoutSeconds);
   const result = baseline.results[0];
   if (!result) throw new TempaError("Invocation did not provide a return value");
   const predicted = xdr.ScVal.fromXdr(result.xdr, "base64");

@@ -11,7 +11,7 @@ TMP-007 passed all eight [foundation checks](READY.md#foundation-tmp-007) for lo
 [PR #14](https://github.com/rakhargo/tempa/pull/14) merged as [b79a45d](https://github.com/rakhargo/tempa/commit/b79a45d6774407a65758362619468dc394a32014).
 TMP-012 is complete. [PR #16](https://github.com/rakhargo/tempa/pull/16) added the four-fixture harness and passed [independent reset checks](../fixtures/evidence/TMP-012.md#independent-reproduction).
 TMP-008 and TMP-010 share the scenario and evidence handoff. TMP-009 depends on TMP-008.
-TMP-008 is in progress. The [v1 input contract](DESIGN.md#scenario) covers the shared core, CLI and future Workbench.
+The [v1 scenario contract](SCENARIO.md) is in [review for TMP-008](https://github.com/rakhargo/tempa/pull/20). It defines shared inputs for the core, CLI and Workbench.
 The [dependency decision](EVIDENCE.md#dependency-decision) requires mitigation before Testnet access.
 
 - Check the [task register](TASKS.md) for owners and dependencies.

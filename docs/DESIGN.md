@@ -6,25 +6,15 @@ The CLI and the local Workbench call one TypeScript core. The core owns each att
 
 ### Runner handoff (TMP-008)
 
-Both interfaces must use the same scenario parser and alias resolution rules.
-The scenario declares the two calls and assertions. The runtime configuration supplies local identities, aliases and limits.
-Keep invocation arguments separate from normalized return and event evidence. The fixture inputs use exact decimal u32 strings.
-TMP-010 owns the shared availability tags. TMP-009 owns the submission lifecycle and passes raw RPC data to the adapter.
-An absent execution capture cannot establish that submission stopped. Inclusion can remain unknown after timeout or cancellation.
+The [v1 contract](SCENARIO.md) defines the shared input for the CLI, runner and Workbench.
+The core validates scenario and runtime references before key lookup or transaction preparation.
+TMP-008 owns that input. TMP-010 owns availability tags and normalization.
+TMP-009 owns submission, confirmation and attempt identity.
+The runner must distinguish a missing capture from a confirmed stop before submission.
+A timeout or cancellation after submission leaves inclusion unknown until confirmed.
 
-### Foundation review (TMP-007)
-
-The [FX-01 example](../fixtures/scenarios/fx-01.json) and [runtime aliases](../fixtures/scenarios/quickstart.runtime.json)
-are the starting point for TMP-008. Both use draft schema version 1.
-Keep typed `u32` arguments as canonical decimal strings. Validate references and distinct resolved accounts before preparation.
-The current CLI targets loopback standalone Quickstart on protocol 30.
-Its baseline predicts a return. The baseline command discards the frozen envelope on exit.
-
-TMP-008 must define the supported argument and assertion types, exact ranges, runtime limits and network selection.
-The maintainers verified the [fixture interfaces](../fixtures/README.md) for TMP-008 through [PR #16](https://github.com/rakhargo/tempa/pull/16).
-FX-02 uses `set_price(value: u32)`, `get_price() -> u32` and `quote() -> u32`. The quote emits `Quote` with the current price.
-FX-03 uses `set_enabled(flag: u32)` with 0 or 1, `is_enabled() -> u32` and `execute() -> u32`.
-An enabled call emits `Executed`. A disabled call traps. TMP-012 verified these interfaces in the reset harness.
+The [four local contracts](../fixtures/README.md) passed the [reset checks](../fixtures/evidence/TMP-012.md).
+See [PR #16](https://github.com/rakhargo/tempa/pull/16) for the merged price and gate interfaces.
 TMP-009 must keep the signed envelope in memory across stages and confirm B’s relevant change before A submission.
 
 A versioned JSON file identifies the network, contract, two test actors, invocations, typed arguments and assertions.

@@ -12,6 +12,9 @@ export {
   resolveScenario,
 } from "./scenario/schema.js";
 export type { ScenarioSpec, RuntimeConfig, PublicBindings, ResolvedScenario } from "./scenario/schema.js";
+export type { AssertionSpec } from "./scenario/assertions.js";
+export type { TypedArgument, InvocationSpec, ResolvedInvocation } from "./scenario/schema.js";
+export type { RuntimeLimits } from "./scenario/limits.js";
 export { createQuickstartTransport } from "./stellar/quickstart-transport.js";
 export { prepareScenarioBaseline } from "./runner/baseline.js";
 export type { BaselineReport } from "./runner/baseline.js";

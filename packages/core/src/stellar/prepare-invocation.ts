@@ -1,3 +1,5 @@
+import { toInvocationScVal } from "../scenario/values.js";
+import { transactionTimeoutSeconds } from "../scenario/limits.js";
 import {
   Account,
   BASE_FEE,
@@ -5,7 +7,6 @@ import {
   Networks,
   Transaction,
   TransactionBuilder,
-  nativeToScVal,
   rpc,
 } from "@stellar/stellar-sdk";
 import type { ResolvedInvocation } from "../scenario/schema.js";
@@ -29,16 +30,17 @@ export interface CapturedSimulation {
 export async function prepareInvocation(
   invocation: ResolvedInvocation,
   transport: PreparationTransport,
+  timeoutSeconds?: number,
 ): Promise<{ assembled: Transaction; baseline: CapturedSimulation }> {
+  const timeout = transactionTimeoutSeconds.parse(timeoutSeconds);
   const account = await transport.getAccount(invocation.source);
   if (account.accountId() !== invocation.source) throw new TempaError("RPC account identity does not match the invocation");
   const raw = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: Networks.STANDALONE })
     .addOperation(new Contract(invocation.contractId).call(
       invocation.method,
-      // The scenario schema bounds u32 to an exactly representable JS integer.
-      ...invocation.args.map((arg) => nativeToScVal(Number(arg.value), { type: arg.type })),
+      ...invocation.args.map(toInvocationScVal),
     ))
-    .setTimeout(120)
+    .setTimeout(timeout)
     .build();
   const simulation = await transport.simulate(raw);
   if (simulation.error) throw new TempaError("Invocation simulation failed");

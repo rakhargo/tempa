@@ -3,10 +3,30 @@
   "network": "local",
   "rpcUrl": "http://127.0.0.1:8000/rpc",
   "actors": {
-    "actorA": { "identity": "actor-a" },
-    "actorB": { "identity": "actor-b" }
+    "actorA": {
+      "identity": "actor-a"
+    },
+    "actorB": {
+      "identity": "actor-b"
+    }
   },
   "contracts": {
-    "fixture:counter": { "alias": "counter" }
+    "fixture:counter": {
+      "alias": "counter"
+    },
+    "fixture:price": {
+      "alias": "price"
+    },
+    "fixture:gate": {
+      "alias": "gate"
+    },
+    "fixture:resource": {
+      "alias": "resource"
+    }
+  },
+  "limits": {
+    "rpcTimeoutMs": 5000,
+    "transactionTimeoutSeconds": 120,
+    "confirmationTimeoutMs": 30000
   }
 }
